@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Intune Switcher 3000</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>The Intune Switcher <span class="model">3000</span></h1>
+        <p class="sub">Moves devices to their cost center manager in seconds. Batteries not included.</p>
+      </div>
+      <div class="header-right">
+        <span id="account" class="muted" hidden></span>
+        <button id="logoutBtn" class="secondary small" hidden>Sign out</button>
+        <span id="modeBadge" class="badge" hidden>DEMO MODE</span>
+      </div>
+    </header>
+
+    <section id="signinCard" class="card signin" hidden>
+      <h2>Sign in to Intune</h2>
+      <p>Sign in with your work account. Changes are made with your own Intune permissions.</p>
+      <div class="actions">
+        <a id="signinBtn" class="button" href="/auth/login">Sign in with Microsoft</a>
+        <button id="deviceCodeBtn" class="secondary">Sign in with a code instead</button>
+      </div>
+      <div id="deviceCodeBox" class="results" hidden></div>
+      <p id="signinError" class="error" hidden></p>
+    </section>
+
+    <div id="workArea">
+    <section class="card">
+      <h2>1. Who and where</h2>
+      <form id="lookupForm" class="form-grid">
+        <label>
+          Current primary user's email
+          <input id="userInput" type="email" required placeholder="first.last@contoso.com" autocomplete="off" />
+        </label>
+        <label>
+          Cost center
+          <select id="ccSelect" required>
+            <option value="">Select a cost center…</option>
+          </select>
+        </label>
+        <div class="manager-box">
+          <span class="label">New primary user</span>
+          <strong id="managerName">—</strong>
+          <span id="managerEmail" class="muted"></span>
+        </div>
+        <button id="loadBtn" type="submit">Find devices</button>
+      </form>
+      <p id="formError" class="error" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>2. Pick devices</h2>
+        <div class="actions">
+          <button id="previewBtn" class="secondary" disabled>Preview</button>
+          <button id="applyBtn" disabled>Transfer devices</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" aria-label="Select all" /></th>
+              <th>Device</th>
+              <th>Serial</th>
+              <th>OS</th>
+              <th>Primary user</th>
+              <th>Last sync</th>
+            </tr>
+          </thead>
+          <tbody id="deviceBody">
+            <tr><td colspan="6" class="muted">Enter an email and cost center, then choose Find devices.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="deviceNote" class="hint" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Preview and results</h2>
+      <div id="results" class="results empty">Preview shows exactly what will change before anything is transferred.</div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Audit log</h2>
+        <button id="resetBtn" class="secondary" hidden>Reset demo</button>
+      </div>
+      <div id="audit" class="results empty">No changes yet.</div>
+    </section>
+    </div>
+    <footer class="footer">The Intune Switcher 3000 · built by Nich Harsanyi</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

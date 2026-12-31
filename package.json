@@ -1,0 +1,19 @@
+{
+  "name": "intune-switcher-3000",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local web app that moves Intune devices to a cost center manager as the new primary user",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js --live",
+    "demo": "node server.js --demo"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  },
+  "author": "Nich Harsanyi"
+}
